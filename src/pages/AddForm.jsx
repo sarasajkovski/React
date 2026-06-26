@@ -1,19 +1,32 @@
 import { useState } from "react";
+import { useParams, useNavigate } from "react-router-dom";
 
-function AddForm({roomId, saveReservation, closeForm}){
+function AddForm(){
     
+    const {roomId} = useParams();
+    const navigate = useNavigate();
+
     const [fullName, setFullName] = useState("");
     const [reservationDate, setReservationDate] = useState("");
 
-    function handleSave(){
-    
+
+
+    function saveReservation(){
+        
+        const reservations = JSON.parse(localStorage.getItem("reservations")) || [];
         const reservation = {
             id: Date.now(),
             roomId: roomId,
             fullName: fullName,
             reservationDate: reservationDate
         };
-        saveReservation(reservation);
+
+        const updatedReservations = [...reservations, reservation];
+        localStorage.setItem(
+            "reservations",
+            JSON.stringify(updatedReservations)
+        );
+        navigate("/");
     }
 
     return (
@@ -34,10 +47,10 @@ function AddForm({roomId, saveReservation, closeForm}){
                 </div>
                 <br/>
 
-                <button onClick={handleSave}>
+                <button onClick={saveReservation}>
                     Save
                 </button>
-                <button onClick={closeForm}>
+                <button onClick={()=> navigate("/")}>
                     Cancel
                 </button>
             </div>

@@ -1,0 +1,42 @@
+import { useNavigate } from "react-router-dom";
+
+function RoomTable({rooms}){
+
+    const navigate = useNavigate();
+     
+    return ( 
+    <div className="card"> 
+        <h2>Rooms</h2> 
+        <table> 
+            <thead> 
+                <tr> 
+                    <th>Name</th> 
+                    <th>Capacity</th> 
+                    <th>Room Type</th> 
+                    <th>Available</th> 
+                    <th>Action</th> 
+                </tr> 
+            </thead> 
+            
+            <tbody> 
+                {rooms.map((room) => ( 
+                    <tr key={room.id}> 
+                        <td>{room.name}</td> 
+                        <td>{room.capacity}</td> 
+                        <td>{room.roomType}</td> 
+                        <td>{room.isAvailable ? "Yes" : "No"}</td> 
+                        
+                        <td> 
+                            <button onClick={() => navigate(`/add/${room.id}`)} > 
+                                Reserve 
+                            </button> 
+                        </td> 
+                    </tr> 
+                ))} 
+            </tbody> 
+        </table> 
+    </div> 
+    );
+}
+
+export default RoomTable;

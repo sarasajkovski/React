@@ -1,25 +1,47 @@
 import { useState, useEffect } from "react";
+import { useParams, useNavigate } from "react-router-dom";
 
-function EditForm({reservation, updateReservation, closeForm}){
+function EditForm(){
+
+    const {id} = useParams();
+    const navigate = useNavigate();
     const [fullName, setFullName] = useState("");
     const [reservationDate, setReservationDate] = useState("");
 
     useEffect(() => {
-        if (reservation) {
+        const reservations = JSON.parse(localStorage.getItem("reservations")) || [];
+        const reservation = reservations.find("r => r.id === Number(id)");
+
+        if(reservation){
             setFullName(reservation.fullName);
             setReservationDate(reservation.reservationDate);
         }
-    }, [reservation]);
 
-    function handleUpdate() {
-        const updatedReservation = {
-            id: reservation.id,
-            roomId: reservation.roomId,
-            fullName: fullName,
-            reservationDate: reservationDate
-        };
-        updateReservation(updatedReservation);
-    } 
+        }, [id]);
+
+
+    function updateReservation() {
+
+        const reservations = JSON.parse(localStorage.getItem("reservations")) || [];
+        const updatedReservations = reservations.map(reservation => {
+            if(reservation.id === Number(id)){
+                return {
+                    ...reservation,
+                    fullName: fullName,
+                    reservationDate: reservationDate
+                };
+            }
+
+            return reservation;
+        });
+
+        localStorage.setItem( 
+            "reservations", JSON.stringify(updatedReservations) 
+        );
+
+        navigate("/");
+    }
+
     return(
         <div className="modal">
             <div className="modal-content">
@@ -38,10 +60,10 @@ function EditForm({reservation, updateReservation, closeForm}){
                 </div>
                 <br/>
 
-                <button onClick={handleUpdate}>
+                <button onClick={updateReservation}>
                     Save changes
                 </button>
-                <button onClick={closeForm}>
+                <button onClick={()=> navigate("/")}>
                     Cancel
                 </button>
             </div>
