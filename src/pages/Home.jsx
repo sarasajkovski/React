@@ -2,56 +2,44 @@ import {useState, useEffect} from "react";
 import { useNavigate } from "react-router-dom";
 import ReservationTable from "../components/ReservationTable";
 import RoomTable from "../components/RoomTable";
+import api from "../api";
 
 function Home(){
 
-    const [rooms] = useState([
-        {
-            id: 1,
-            name: "Conference room",
-            capacity: 15,
-            roomType: "Meeting",
-            isAvailable: true
-        },
-        {
-            id: 2,
-            name: "Conference Room",
-            capacity: 10,
-            roomType: "Meeting",
-            isAvailable: true
-        },
-        {
-            id: 3,
-            name: "Training Room",
-            capacity: 20,
-            roomType: "Training",
-            isAvailable: true
-        },
-        {
-            id: 4,
-            name: "Office Room",
-            capacity: 5,
-            roomType: "Office",
-            isAvailable: true
-        }
-    ]);
-
+    const [rooms, setRooms] = useState([]);
     const [reservations, setReservations] = useState([]);
 
     useEffect(() =>{
-        const savedReservations = JSON.parse(localStorage.getItem("reservations")) || [];
-        setReservations(savedReservations);
+        loadRooms();
+        loadReservations();
     }, []);
 
 
-    function deleteReservation(id) {
-        const updatedReservations = reservations.filter(reservation => reservation.id !== id);
+    async function loadRooms(){
+        try{
+            const response = await api.get("/Room");
+            setRooms(response.data);
+        } catch (error){
+            console.log(error);
+        }
+    }
 
-        setReservations(updatedReservations);
-        localStorage.setItem(
-            "reservations",
-            JSON.stringify(updatedReservations)
-        );
+    async function loadReservations(){
+        try{
+            const response = await api.get("/Reservation");
+            setReservations(response.data);
+        } catch (error){
+            console.log(error);
+        }
+    }
+
+    async function deleteReservation(id) {
+        try{
+            const response = await api.delete(`/Reservation/${id}`);
+            loadReservations();
+        } catch (error){
+            console.log(error);
+        }
     }
 
     return (

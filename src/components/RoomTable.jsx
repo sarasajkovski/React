@@ -1,8 +1,6 @@
-import { useNavigate } from "react-router-dom";
+import { NavLink } from "react-router-dom";
 
 function RoomTable({rooms}){
-
-    const navigate = useNavigate();
      
     return ( 
     <div className="card"> 
@@ -27,9 +25,11 @@ function RoomTable({rooms}){
                         <td>{room.isAvailable ? "Yes" : "No"}</td> 
                         
                         <td> 
-                            <button onClick={() => navigate(`/add/${room.id}`)} > 
-                                Reserve 
-                            </button> 
+                            <NavLink to={`/add/${room.id}`}>
+                                <button>
+                                    Reserve
+                                </button>
+                            </NavLink>
                         </td> 
                     </tr> 
                 ))} 

@@ -1,32 +1,31 @@
 import { useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
+import api from "../api";
 
 function AddForm(){
     
     const {roomId} = useParams();
     const navigate = useNavigate();
-
     const [fullName, setFullName] = useState("");
     const [reservationDate, setReservationDate] = useState("");
 
 
-
-    function saveReservation(){
+    async function saveReservation(){
         
-        const reservations = JSON.parse(localStorage.getItem("reservations")) || [];
         const reservation = {
-            id: Date.now(),
-            roomId: roomId,
+            roomId: Number(roomId),
             fullName: fullName,
-            reservationDate: reservationDate
+            reservationDate: reservationDate,
+            isAvailable: true
         };
 
-        const updatedReservations = [...reservations, reservation];
-        localStorage.setItem(
-            "reservations",
-            JSON.stringify(updatedReservations)
-        );
-        navigate("/");
+        try {
+            await api.post("/Reservation", reservation);
+            navigate("/");
+        } catch(error){
+            console.log(error);
+              console.log(error.response?.data);
+        }
     }
 
     return (

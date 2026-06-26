@@ -1,8 +1,6 @@
-import { useNavigate } from "react-router-dom";
+import { NavLink } from "react-router-dom";
 
 function ReservationTable({ reservations, deleteReservation }) {
-
-    const navigate = useNavigate();
 
     return (
         <div className="card">
@@ -26,10 +24,11 @@ function ReservationTable({ reservations, deleteReservation }) {
                             <td>{reservation.fullName}</td>
                             <td>{reservation.reservationDate}</td>
                             <td>
-                                <button
-                                    onClick={() => navigate(`/edit/${reservation.id}`)}>
-                                    Edit
-                                </button>
+                                <NavLink to={`/edit/${reservation.id}`}>
+                                    <button>
+                                        Edit
+                                    </button>
+                                </NavLink>
 
                                 <button
                                     onClick={() => deleteReservation(reservation.id)}>
